@@ -17,6 +17,8 @@
   --color-accent-soft:   #eef2f6;   /* pale accent background */
   --color-link:          #1f3a5f;
   --color-link-hover:    #0d1e33;
+  --color-highlight:     #b4532a;   /* terracotta — second color in drawings */
+  --color-teal:          #2b7a6a;   /* third color in drawings */
 
   /* ---- Type ---- */
   --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -278,6 +280,84 @@ img { max-width: 100%; }
   font-size: 0.95rem;
   margin-bottom: 0;
 }
+
+/* Figures at the top of the research cards: paper figures redrawn as inline SVG, colored by class.
+   Math labels use KaTeX's TeX fonts (loaded only when a figure uses them). */
+@font-face { font-family: "TeX Math"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff2") format("woff2"); }
+@font-face { font-family: "TeX Main"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff2") format("woff2"); }
+@font-face { font-family: "TeX Main"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.woff2") format("woff2"); }
+@font-face { font-family: "TeX Cal"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.woff2") format("woff2"); }
+
+.card-art {
+  display: block;
+  width: calc(100% + 2.8rem);
+  height: auto;
+  margin: -1.3rem -1.4rem 1rem;
+  background: var(--color-bg-alt);
+  border-bottom: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.card-art text      { font-family: var(--font-body); fill: var(--color-text); }
+.card-art .mi       { font-family: "TeX Math", "Times New Roman", serif; font-style: italic; }
+.card-art .mn       { font-family: "TeX Main", "Times New Roman", serif; font-style: normal; }
+.card-art .cal      { font-family: "TeX Cal", "Times New Roman", serif; font-style: normal; }
+.card-art .lbl      { fill: var(--color-text-muted); }
+.card-art .lbl-s    { fill: var(--color-text-muted); font-size: 8.5px; }
+.card-art .lbl-d    { fill: var(--color-accent-dark); }
+.card-art .ttl      { fill: var(--color-text-muted); letter-spacing: 0.08em; }
+.card-art .t-mu     { fill: var(--color-text-muted); }
+.card-art .f-ac   { fill: var(--color-accent); }
+.card-art .f-hl   { fill: var(--color-highlight); }
+.card-art .f-mu   { fill: var(--color-text-muted); }
+.card-art .f-soft { fill: #e6ecf3; }
+.card-art .f-hls  { fill: #f5e2d7; }
+.card-art .s-ac   { stroke: var(--color-accent); }
+.card-art .wire   { fill: none; stroke: var(--color-text-muted); stroke-width: 1; }
+.card-art .brace  { fill: none; stroke: var(--color-text-muted); stroke-width: 0.9; }
+.card-art .axis   { fill: none; stroke: var(--color-text-muted); stroke-width: 1; }
+.card-art .s-hl   { stroke: var(--color-highlight); }
+.card-art .s-te   { stroke: var(--color-teal); }
+.card-art .c-zero { fill: #dfe6ef; }
+.card-art .c-off  { fill: var(--color-surface); }
+.card-art .c-ph   { fill: #f5e2d7; stroke: var(--color-highlight); stroke-width: 1.1; }
+.card-art .divider { fill: none; stroke: var(--color-text-muted); stroke-width: 0.9; stroke-dasharray: 3 3; }
+.card-art .bracket { fill: none; stroke: var(--color-text); stroke-width: 1.1; }
+.card-art .mb     { font-family: "TeX Main", "Times New Roman", serif; font-weight: 700; }
+.card-art .t-ac   { fill: var(--color-accent); }
+.card-art .t-hl   { fill: var(--color-highlight); }
+.card-art .t-te   { fill: var(--color-teal); }
+.card-art .f-tx   { fill: var(--color-text); }
+.card-art .box    { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: 1; }
+.card-art .box-g  { fill: #e6ecf3; stroke: var(--color-accent); stroke-width: 1; }
+.card-art .wire2  { fill: none; stroke: var(--color-text); stroke-width: 1; }
+.card-art .tgt    { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1; }
+.card-art .meter  { fill: none; stroke: var(--color-text); stroke-width: 1; }
+.card-art .cell   { fill: #e6ecf3; stroke: var(--color-text-muted); stroke-width: 0.7; }
+.card-art .cell-w { fill: var(--color-surface); stroke: var(--color-text-muted); stroke-width: 0.7; }
+.card-art .cube   { fill: none; stroke: var(--color-text-muted); stroke-width: 0.8; }
+.card-art .s-tx   { stroke: var(--color-text); }
+.card-art .ground { fill: #e4e0d6; stroke: var(--color-text-muted); stroke-width: 1; }
+.card-art .tripod { fill: none; stroke: var(--color-text); stroke-width: 1.6; stroke-linejoin: round; }
+.card-art .scope  { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.3; stroke-linejoin: round; }
+.card-art .sat    { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.3; }
+.card-art .sat-l  { fill: none; stroke: var(--color-text); stroke-width: 1.3; }
+.card-art .panel  { fill: #e6ecf3; stroke: var(--color-accent); stroke-width: 1.2; }
+.card-art .panel-l { fill: none; stroke: var(--color-accent); stroke-width: 0.6; }
+.card-art .qbeam  { fill: none; stroke: var(--color-text); stroke-width: 2.2; stroke-dasharray: 6 3.5; }
+.card-art .qbeam-in { stroke: var(--color-text-muted); stroke-width: 2; stroke-dasharray: 5 3.5; opacity: 0.6; }
+.card-art .tube   { fill: #e6ecf3; fill-opacity: 0.55; stroke: var(--color-text-muted); stroke-width: 0.9; }
+.card-art .ring   { fill: none; stroke: #9aa6b4; stroke-width: 3.6; }
+.card-art .lay-b  { fill: #d9d6cf; stroke: var(--color-text); stroke-width: 1; }
+.card-art .lay-h  { fill: #eef2f7; stroke: var(--color-accent); stroke-width: 1.2; stroke-dasharray: 4 2.5; }
+.card-art .lay-f  { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.1; }
+.card-art .edge   { stroke: var(--color-text-muted); stroke-width: 0.8; stroke-dasharray: 3 2.5; }
+.card-art .link   { fill: none; stroke: var(--color-accent); stroke-width: 1.3; }
+.card-art .zoom   { fill: #eef2f7; stroke: var(--color-accent); stroke-width: 1.3; }
+.card-art .unit   { fill: none; stroke: var(--color-text); stroke-width: 1; }
 
 .tag {
   display: inline-block;
