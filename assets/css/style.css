@@ -251,6 +251,34 @@ img { max-width: 100%; }
   .hero-art { max-width: 380px; margin: 0 auto; }
 }
 
+/* ---- Research topic pages (quantum-communications.html etc.) ---- */
+.topic-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.topic-hero h1 { font-size: 1.9rem; }
+.hero-eyebrow a { color: inherit; }
+.card-art.topic-art {
+  width: 100%;
+  margin: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+.topic-after { margin: 1.2rem 0 0; }
+.topic-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 2rem;
+}
+.topic-people span { display: block; color: var(--color-text-muted); font-size: 0.88rem; }
+a.topic-link { display: block; color: inherit; transition: border-color 0.15s; }
+a.topic-link:hover { border-color: var(--color-accent); }
+a.topic-link:hover h3 { color: var(--color-accent); }
+a.topic-link h3 { margin-top: 0.6rem; }
+.topic-more { font-size: 0.92rem; }
+.person[id] { scroll-margin-top: 1.5rem; }
+@media (max-width: 760px) {
+  .topic-hero { grid-template-columns: 1fr; }
+  .topic-people { grid-template-columns: 1fr; }
+}
+
 /* ---------------------------------------------------------------- */
 /* Buttons                                                            */
 /* ---------------------------------------------------------------- */

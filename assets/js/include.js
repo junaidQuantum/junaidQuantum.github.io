@@ -4,7 +4,9 @@
    partials/footer.html only — every page picks it up automatically. */
 (function () {
   function highlightActive() {
-    var current = (window.location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+    // A page can name its menu item with <body data-section="...">; topic pages use "research".
+    var current = document.body.getAttribute('data-section') ||
+      (window.location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
     document.querySelectorAll('.nav-links a[data-page]').forEach(function (link) {
       if (link.getAttribute('data-page') === current) {
         link.classList.add('active');
@@ -38,6 +40,9 @@
     load('site-nav', 'partials/nav.html', function () {
       highlightActive();
       wireToggle();
+      // The header arrives after the browser has jumped to #anchor; jump again so the target isn't pushed down.
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
     });
     load('site-footer', 'partials/footer.html', function () {
       var year = document.getElementById('footer-year');
