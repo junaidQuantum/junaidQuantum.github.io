@@ -308,8 +308,7 @@ a.topic-link p { color: var(--color-text-muted); font-size: 0.9rem; margin: 0; }
   border-radius: var(--radius);
 }
 .area h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
-.area p { color: var(--color-text-muted); font-size: 0.96rem; margin: 0 0 0.6rem; }
-.area p.area-latest { font-size: 0.86rem; margin: 0; }
+.area p { color: var(--color-text-muted); font-size: 0.96rem; margin: 0; }
 @media (max-width: 760px) {
   .topic-hero { grid-template-columns: 1fr; }
   .topic-people { grid-template-columns: 1fr; }
