@@ -6,12 +6,12 @@
 
 :root {
   /* ---- Colors ---- */
-  --color-bg:            #fbfaf7;
-  --color-bg-alt:        #f2f0ea;
+  --color-bg:            #ffffff;
+  --color-bg-alt:        #f4f6f8;   /* light cool grey: callouts, placeholders */
   --color-surface:       #ffffff;
   --color-text:          #202329;
   --color-text-muted:    #5c6470;
-  --color-border:        #e3e0d8;
+  --color-border:        #e1e5ea;
   --color-accent:        #1f3a5f;   /* deep navy — primary accent */
   --color-accent-dark:   #14263f;
   --color-accent-soft:   #eef2f6;   /* pale accent background */
@@ -20,6 +20,15 @@
   --color-highlight:     #b4532a;   /* terracotta — second color in drawings */
   --color-teal:          #2b7a6a;   /* third color in drawings */
   --color-beam:          #c83c23;   /* laser beam in the home page drawing */
+
+  /* ---- Fills inside the research figures ---- */
+  --fig-soft:   #e6ecf3;   /* pale navy boxes and panels */
+  --fig-pale:   #eef2f7;   /* paler navy: highlighted layers, zoom */
+  --fig-zero:   #dfe6ef;   /* zero entries in the Weyl matrices */
+  --fig-warm:   color-mix(in srgb, var(--color-highlight) 17%, var(--color-surface));   /* tint of the second color */
+  --fig-ground: #e3e7ec;   /* ground under the telescope */
+  --fig-layer:  #d5dae0;   /* back layers of the matrix stack */
+  --fig-ring:   #9aa6b4;   /* rings on the channel tube */
 
   /* ---- Type ---- */
   --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -268,15 +277,43 @@ img { max-width: 100%; }
   gap: 0.9rem 2rem;
 }
 .topic-people span { display: block; color: var(--color-text-muted); font-size: 0.88rem; }
-a.topic-link { display: block; color: inherit; transition: border-color 0.15s; }
+a.topic-link {
+  display: block;
+  color: inherit;
+  border-top: 2px solid var(--color-border);
+  padding-top: 0.8rem;
+  transition: border-color 0.15s;
+}
 a.topic-link:hover { border-color: var(--color-accent); }
 a.topic-link:hover h3 { color: var(--color-accent); }
-a.topic-link h3 { margin-top: 0.6rem; }
+a.topic-link h3 { margin: 0 0 0.35rem; font-size: 1.02rem; }
+a.topic-link p { color: var(--color-text-muted); font-size: 0.9rem; margin: 0; }
 .topic-more { font-size: 0.92rem; }
 .person[id] { scroll-margin-top: 1.5rem; }
+
+/* ---- Home page research areas: one row per area, figure left ---- */
+.area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.6rem 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+.area:first-child { border-top: none; padding-top: 0.6rem; }
+.card-art.area-art {
+  width: 100%;
+  margin: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+.area h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.area p { color: var(--color-text-muted); font-size: 0.96rem; margin: 0 0 0.6rem; }
+.area p.area-latest { font-size: 0.86rem; margin: 0; }
 @media (max-width: 760px) {
   .topic-hero { grid-template-columns: 1fr; }
   .topic-people { grid-template-columns: 1fr; }
+  .area { grid-template-columns: 1fr; gap: 1rem; }
 }
 
 /* ---------------------------------------------------------------- */
@@ -371,7 +408,7 @@ a.topic-link h3 { margin-top: 0.6rem; }
   width: calc(100% + 2.8rem);
   height: auto;
   margin: -1.3rem -1.4rem 1rem;
-  background: var(--color-bg-alt);
+  background: var(--color-surface);
   border-bottom: var(--border-width) solid var(--color-border);
   border-radius: var(--radius) var(--radius) 0 0;
 }
@@ -387,17 +424,17 @@ a.topic-link h3 { margin-top: 0.6rem; }
 .card-art .f-ac   { fill: var(--color-accent); }
 .card-art .f-hl   { fill: var(--color-highlight); }
 .card-art .f-mu   { fill: var(--color-text-muted); }
-.card-art .f-soft { fill: #e6ecf3; }
-.card-art .f-hls  { fill: #f5e2d7; }
+.card-art .f-soft { fill: var(--fig-soft); }
+.card-art .f-hls  { fill: var(--fig-warm); }
 .card-art .s-ac   { stroke: var(--color-accent); }
 .card-art .wire   { fill: none; stroke: var(--color-text-muted); stroke-width: 1; }
 .card-art .brace  { fill: none; stroke: var(--color-text-muted); stroke-width: 0.9; }
 .card-art .axis   { fill: none; stroke: var(--color-text-muted); stroke-width: 1; }
 .card-art .s-hl   { stroke: var(--color-highlight); }
 .card-art .s-te   { stroke: var(--color-teal); }
-.card-art .c-zero { fill: #dfe6ef; }
+.card-art .c-zero { fill: var(--fig-zero); }
 .card-art .c-off  { fill: var(--color-surface); }
-.card-art .c-ph   { fill: #f5e2d7; stroke: var(--color-highlight); stroke-width: 1.1; }
+.card-art .c-ph   { fill: var(--fig-warm); stroke: var(--color-highlight); stroke-width: 1.1; }
 .card-art .divider { fill: none; stroke: var(--color-text-muted); stroke-width: 0.9; stroke-dasharray: 3 3; }
 .card-art .bracket { fill: none; stroke: var(--color-text); stroke-width: 1.1; }
 .card-art .mb     { font-family: "TeX Main", "Times New Roman", serif; font-weight: 700; }
@@ -406,31 +443,31 @@ a.topic-link h3 { margin-top: 0.6rem; }
 .card-art .t-te   { fill: var(--color-teal); }
 .card-art .f-tx   { fill: var(--color-text); }
 .card-art .box    { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: 1; }
-.card-art .box-g  { fill: #e6ecf3; stroke: var(--color-accent); stroke-width: 1; }
+.card-art .box-g  { fill: var(--fig-soft); stroke: var(--color-accent); stroke-width: 1; }
 .card-art .wire2  { fill: none; stroke: var(--color-text); stroke-width: 1; }
 .card-art .tgt    { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1; }
 .card-art .meter  { fill: none; stroke: var(--color-text); stroke-width: 1; }
-.card-art .cell   { fill: #e6ecf3; stroke: var(--color-text-muted); stroke-width: 0.7; }
+.card-art .cell   { fill: var(--fig-soft); stroke: var(--color-text-muted); stroke-width: 0.7; }
 .card-art .cell-w { fill: var(--color-surface); stroke: var(--color-text-muted); stroke-width: 0.7; }
 .card-art .cube   { fill: none; stroke: var(--color-text-muted); stroke-width: 0.8; }
 .card-art .s-tx   { stroke: var(--color-text); }
-.card-art .ground { fill: #e4e0d6; stroke: var(--color-text-muted); stroke-width: 1; }
+.card-art .ground { fill: var(--fig-ground); stroke: var(--color-text-muted); stroke-width: 1; }
 .card-art .tripod { fill: none; stroke: var(--color-text); stroke-width: 1.6; stroke-linejoin: round; }
 .card-art .scope  { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.3; stroke-linejoin: round; }
 .card-art .sat    { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.3; }
 .card-art .sat-l  { fill: none; stroke: var(--color-text); stroke-width: 1.3; }
-.card-art .panel  { fill: #e6ecf3; stroke: var(--color-accent); stroke-width: 1.2; }
+.card-art .panel  { fill: var(--fig-soft); stroke: var(--color-accent); stroke-width: 1.2; }
 .card-art .panel-l { fill: none; stroke: var(--color-accent); stroke-width: 0.6; }
 .card-art .qbeam  { fill: none; stroke: var(--color-text); stroke-width: 2.2; stroke-dasharray: 6 3.5; }
 .card-art .qbeam-in { stroke: var(--color-text-muted); stroke-width: 2; stroke-dasharray: 5 3.5; opacity: 0.6; }
-.card-art .tube   { fill: #e6ecf3; fill-opacity: 0.55; stroke: var(--color-text-muted); stroke-width: 0.9; }
-.card-art .ring   { fill: none; stroke: #9aa6b4; stroke-width: 3.6; }
-.card-art .lay-b  { fill: #d9d6cf; stroke: var(--color-text); stroke-width: 1; }
-.card-art .lay-h  { fill: #eef2f7; stroke: var(--color-accent); stroke-width: 1.2; stroke-dasharray: 4 2.5; }
+.card-art .tube   { fill: var(--fig-soft); fill-opacity: 0.55; stroke: var(--color-text-muted); stroke-width: 0.9; }
+.card-art .ring   { fill: none; stroke: var(--fig-ring); stroke-width: 3.6; }
+.card-art .lay-b  { fill: var(--fig-layer); stroke: var(--color-text); stroke-width: 1; }
+.card-art .lay-h  { fill: var(--fig-pale); stroke: var(--color-accent); stroke-width: 1.2; stroke-dasharray: 4 2.5; }
 .card-art .lay-f  { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.1; }
 .card-art .edge   { stroke: var(--color-text-muted); stroke-width: 0.8; stroke-dasharray: 3 2.5; }
 .card-art .link   { fill: none; stroke: var(--color-accent); stroke-width: 1.3; }
-.card-art .zoom   { fill: #eef2f7; stroke: var(--color-accent); stroke-width: 1.3; }
+.card-art .zoom   { fill: var(--fig-pale); stroke: var(--color-accent); stroke-width: 1.3; }
 .card-art .unit   { fill: none; stroke: var(--color-text); stroke-width: 1; }
 
 .tag {
